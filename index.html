@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natural Medicine - Acupuncture Clinic · Pasadena</title>
+<meta name="description" content="Acupuncture and Chinese medicine with Dr. Lei Song on Huntington Drive in Pasadena. Nothing to swallow. Nothing to wear off. Call (626) 461-6075.">
+<meta name="theme-color" content="#eae9e6">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Infant:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ Tokens (spec section 4) ============ */
+  :root{
+    --surface-light:     #eae9e6;
+    --surface-light-alt: #e2e1dd;
+    --surface-dark:      #0a0b0c;
+    --surface-dark-warm: #15171a;
+    --ink:               #0b0c0d;
+    --ink-soft:          #3a3d40;
+    --on-dark:           #e9e8e4;
+    --on-dark-dim:       #7f8489;
+    --accent-steel:      #8d99a6;
+    --accent-steel-hi:   #c3ccd4;
+    --border-subtle:     rgba(58,61,64,0.13);
+    --border-subtle-dark:rgba(233,232,228,0.15);
+    --font-serif: 'Newsreader', Georgia, serif;
+    --font-num: 'Cormorant Infant', Georgia, serif;
+    --font-sans: 'Hanken Grotesk', -apple-system, Helvetica, Arial, sans-serif;
+    --gutter: clamp(1.25rem, 5vw, 6rem);
+    --rhythm: clamp(5rem, 12vh, 10rem);
+    --nav-h: 72px;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+  html{ background:var(--surface-light); }
+  @media (prefers-reduced-motion: no-preference){
+    html{ scroll-behavior:smooth; }
+  }
+  body{
+    font-family:var(--font-sans);
+    font-size:1.0625rem;
+    line-height:1.6;
+    color:var(--ink);
+    background:var(--surface-light);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--ink); color:var(--surface-light); }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  em{ font-style:italic; }
+  a:focus-visible, button:focus-visible{
+    outline:2px solid currentColor;
+    outline-offset:3px;
+  }
+  [id]{ scroll-margin-top: calc(var(--nav-h) + 1rem); }
+
+  .skip{
+    position:absolute; left:-999px; top:0; z-index:200;
+    background:var(--ink); color:var(--surface-light);
+    padding:.7rem 1.2rem; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase;
+    text-decoration:none;
+  }
+  .skip:focus{ left:0; }
+
+  /* ============ Film grain (inline SVG turbulence, 5%) ============ */
+  .grain{
+    position:fixed; inset:0; z-index:90; pointer-events:none;
+    opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:180px 180px;
+  }
+
+  /* ============ Layout primitives ============ */
+  .container{
+    max-width:1200px; margin-inline:auto;
+    padding-inline:var(--gutter);
+  }
+  .narrow{ max-width:calc(62ch + 2 * var(--gutter)); }
+  section{ position:relative; }
+
+  .marker{
+    display:flex; align-items:center; gap:.6em;
+    font-family:var(--font-sans); font-weight:600;
+    font-size:.72rem; line-height:1;
+    letter-spacing:.16em; text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:clamp(2rem, 5vh, 3.5rem);
+  }
+  .sq{ width:8px; height:8px; border:1px solid currentColor; flex:none; }
+  .sq--fill{ background:currentColor; }
+  .marker--dark{ color:var(--on-dark-dim); }
+
+  h2{
+    font-family:var(--font-serif); font-weight:400;
+    font-size:clamp(2.5rem, 6vw, 5rem);
+    line-height:.94; letter-spacing:-0.02em;
+    color:var(--ink);
+    max-width:16ch;
+  }
+  .h-rule{
+    height:1px; width:min(240px, 40%);
+    background:var(--ink);
+    margin-top:clamp(1.2rem, 3vh, 2rem);
+  }
+  .act--dark h2{ color:var(--on-dark); }
+  .act--dark .h-rule{ background:var(--on-dark); }
+
+  .body-copy p{ color:var(--ink-soft); max-width:62ch; }
+  .body-copy p + p{ margin-top:1.15em; }
+  .body-copy strong{ color:var(--ink); font-weight:600; }
+
+  .label{
+    font-family:var(--font-sans); font-weight:600;
+    font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* split-word wrappers */
+  .w{ display:inline-block; overflow:hidden; vertical-align:top;
+      padding-bottom:.12em; margin-bottom:-.12em; }
+  .wi{ display:inline-block; }
+  .line{ display:block; overflow:hidden; padding-bottom:.1em; margin-bottom:-.1em; }
+  .li{ display:inline-block; }
+
+  /* ============ Buttons ============ */
+  .btn{
+    display:inline-block;
+    font-family:var(--font-sans); font-weight:600;
+    font-size:.76rem; letter-spacing:.14em; text-transform:uppercase;
+    text-decoration:none; text-align:center;
+    padding:1rem 1.7rem;
+    border:0; cursor:pointer;
+    transition:background-color .35s ease, color .35s ease, box-shadow .35s ease;
+    will-change:transform;
+  }
+  .btn--solid{ background:var(--ink); color:var(--surface-light); }
+  .btn--solid:hover{
+    background:transparent; color:var(--ink);
+    box-shadow:inset 0 0 0 1px var(--ink);
+  }
+  .btn--ghost{
+    background:transparent; color:var(--ink);
+    box-shadow:inset 0 0 0 1px var(--ink);
+  }
+  .btn--ghost:hover{ opacity:.7; }
+  /* Accent placement 4: primary CTA fill in the two black acts
+     (in-flow CTA of the Come In act + the persistent nav CTA while inverted) */
+  .nav--dark .nav-cta, .btn--steel{
+    background:var(--accent-steel); color:var(--surface-dark);
+  }
+  .nav--dark .nav-cta:hover, .btn--steel:hover{
+    background:transparent; color:var(--on-dark);
+    box-shadow:inset 0 0 0 1px var(--on-dark);
+  }
+
+  /* ============ Nav ============ */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:70;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:1.5rem;
+    height:var(--nav-h);
+    padding-inline:clamp(1.25rem, 4vw, 3rem);
+    transition:background-color .4s ease, height .4s ease, box-shadow .4s ease;
+    background:transparent;
+  }
+  .nav--condensed{
+    --nav-h:60px;
+    background:var(--surface-light);
+    box-shadow:0 1px 0 var(--border-subtle);
+  }
+  .nav--dark{ background:var(--surface-dark); box-shadow:0 1px 0 var(--border-subtle-dark); }
+  .brand{ text-decoration:none; color:var(--ink); flex:none; }
+  .brand-name{
+    display:block; font-weight:600; font-size:.76rem;
+    letter-spacing:.2em; line-height:1.2;
+  }
+  /* Accent placement 1: the wordmark rule */
+  .brand-rule{
+    display:block; width:34px; height:1px;
+    background:var(--accent-steel); margin:4px 0;
+  }
+  .brand-sub{
+    display:block; font-weight:500; font-size:.62rem;
+    letter-spacing:.2em; line-height:1.2; color:var(--ink-soft);
+  }
+  .nav--dark .brand{ color:var(--on-dark); }
+  .nav--dark .brand-sub{ color:var(--on-dark-dim); }
+  .nav-links{ display:flex; align-items:center; gap:2rem; list-style:none; }
+  .nav-links a:not(.btn){
+    text-decoration:none; font-size:.82rem; font-weight:500;
+    letter-spacing:.04em; color:var(--ink);
+    background:linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+    transition:background-size .35s ease;
+    padding-bottom:2px;
+  }
+  .nav-links a:not(.btn):hover{ background-size:100% 1px; }
+  .nav--dark .nav-links a:not(.btn){ color:var(--on-dark); }
+  .nav-toggle{
+    display:none; background:none; border:0; cursor:pointer;
+    width:40px; height:40px; position:relative; z-index:80;
+  }
+  .nav-toggle span{
+    display:block; width:22px; height:2px; background:var(--ink);
+    margin:5px auto; transition:transform .35s ease, opacity .35s ease, background-color .35s ease;
+  }
+  .nav--dark .nav-toggle span{ background:var(--on-dark); }
+  .menu-open .nav-toggle span{ background:var(--ink); }
+  .menu-open .nav-toggle span:first-child{ transform:translateY(3.5px) rotate(45deg); }
+  .menu-open .nav-toggle span:last-child{ transform:translateY(-3.5px) rotate(-45deg); }
+
+  .menu{
+    position:fixed; inset:0; z-index:60;
+    background:var(--surface-light);
+    display:none;
+    padding:calc(var(--nav-h) + 2rem) clamp(1.25rem, 6vw, 3rem) 3rem;
+  }
+  .menu-open .menu{ display:flex; flex-direction:column; justify-content:space-between; }
+  .menu ul{ list-style:none; }
+  .menu ul a{
+    display:block; text-decoration:none;
+    font-family:var(--font-serif); font-weight:400;
+    font-size:clamp(2.2rem, 9vw, 3.4rem); line-height:1.25;
+    color:var(--ink);
+  }
+  .menu-foot{ display:grid; gap:1.2rem; }
+  .menu-foot .label{ max-width:32ch; }
+  .menu-open{ overflow:hidden; }
+  .menu-open .nav{ background:var(--surface-light); box-shadow:none; }
+
+  @media (max-width: 820px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+  }
+  @media (min-width: 821px){
+    .menu{ display:none !important; }
+  }
+
+  /* ============ Hero ============ */
+  .hero{
+    min-height:100svh;
+    display:flex; align-items:center;
+    padding-top:var(--nav-h);
+  }
+  .hero-eyebrow{ margin-bottom:clamp(1.5rem, 4vh, 2.5rem); }
+  h1{
+    font-family:var(--font-serif); font-weight:400;
+    font-size:clamp(3rem, 7vw, 6.5rem);
+    line-height:.94; letter-spacing:-0.03em;
+    color:var(--ink);
+  }
+  .hero-sub{
+    margin-top:clamp(1.5rem, 4vh, 2.2rem);
+    color:var(--ink-soft); max-width:44ch;
+  }
+  .hero-sub em{ font-family:var(--font-serif); font-size:1.06em; }
+  .hero-ctas{
+    display:flex; flex-wrap:wrap; gap:1rem;
+    margin-top:clamp(2rem, 5vh, 3rem);
+  }
+
+  /* ============ Trust strip ============ */
+  .trust{
+    background:var(--surface-light-alt);
+    padding-block:clamp(3.5rem, 8vh, 6rem);
+  }
+  .stats{
+    display:grid; grid-template-columns:repeat(4, auto);
+    justify-content:space-between; gap:2rem 3rem;
+  }
+  .stat-num{
+    font-family:var(--font-num); font-weight:400;
+    font-size:clamp(2.6rem, 6vw, 4.5rem);
+    line-height:.9; letter-spacing:-0.02em;
+    color:var(--ink);
+    display:block;
+  }
+  .stat .label{ display:block; margin-top:.6rem; }
+  /* Accent placement 2: the count-up hairline rule */
+  .stat-rule{
+    height:1px; background:var(--accent-steel);
+    margin-top:clamp(2rem, 5vh, 3rem);
+  }
+  @media (max-width: 640px){
+    .stats{ grid-template-columns:repeat(2, auto); }
+  }
+  .marquee-label{ margin-top:clamp(2rem, 5vh, 3rem); margin-bottom:1.2rem; }
+  .marquee{ overflow:hidden; }
+  .marquee-track{
+    display:flex; width:max-content;
+    animation:marq 38s linear infinite;
+  }
+  .marquee:hover .marquee-track{ animation-play-state:paused; }
+  .mq-group{ display:flex; align-items:baseline; gap:2.4rem; padding-right:2.4rem; }
+  .mq-group > span{
+    font-family:var(--font-serif); font-size:clamp(1.15rem, 2.2vw, 1.5rem);
+    color:var(--ink-soft); white-space:nowrap;
+  }
+  .mq-dot{ color:var(--ink-soft); flex:none; font-family:var(--font-sans); }
+  @keyframes marq{ to{ transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{ animation:none; width:auto; }
+    .mq-group{ flex-wrap:wrap; gap:1rem 1.6rem; }
+    .mq-group[aria-hidden="true"]{ display:none; }
+    .marquee{ padding-inline:var(--gutter); }
+  }
+
+  /* ============ Light editorial sections ============ */
+  .sec{ padding-block:var(--rhythm); }
+  .sec--alt{ background:var(--surface-light-alt); }
+  .sec h2{ margin-bottom:0; }
+  .sec .body-copy{ margin-top:clamp(2rem, 5vh, 3.2rem); }
+
+  /* ============ Pinned black act ============ */
+  .act--dark{
+    background:var(--surface-dark);
+    color:var(--on-dark);
+  }
+  .act--dark .body-copy p{ color:var(--on-dark-dim); }
+  #nothing-added{ min-height:100vh; }
+  .pin-inner{
+    min-height:100svh;
+    display:flex; align-items:center;
+    padding-block:calc(var(--nav-h) + 1rem) 2rem;
+  }
+  .pin-col{
+    width:min(720px, 100%);
+    margin-inline:auto;
+  }
+  .pin-col .marker{ margin-bottom:clamp(1.4rem, 3.5vh, 2.4rem); }
+  .drain-stack{ display:grid; gap:clamp(8px, 1.2vh, 12px); }
+  .drain-item{ position:relative; height:clamp(2.4rem, 6vh, 3.4rem); }
+  .drain-bar{
+    position:absolute; inset:0;
+    background:var(--surface-dark-warm);
+    border:1px solid var(--border-subtle-dark);
+  }
+  .drain-label{
+    position:absolute; left:1.1rem; top:50%; translate:0 -50%;
+    font-weight:600; font-size:clamp(.62rem, 1.4vw, .72rem);
+    letter-spacing:.14em; text-transform:uppercase;
+    color:var(--on-dark-dim);
+    white-space:nowrap;
+    font-feature-settings:'tnum';
+  }
+  .needle-item{ position:relative; height:30px; margin-top:clamp(6px, 1vh, 10px); }
+  /* Accent placement 3: the ONE THIN NEEDLE payoff element.
+     Its border-top is the single use of --accent-steel-hi (the lit edge). */
+  .needle-bar{
+    position:absolute; inset:0;
+    background:var(--accent-steel);
+    border-top:1px solid var(--accent-steel-hi);
+  }
+  .needle-label{
+    position:absolute; left:1.1rem; top:50%; translate:0 -50%;
+    font-weight:600; font-size:.72rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--surface-dark);
+    white-space:nowrap;
+  }
+  .payoff{
+    font-family:var(--font-serif); font-weight:400;
+    font-size:clamp(1.7rem, 4vw, 2.9rem);
+    line-height:1.1; letter-spacing:-0.02em;
+    color:var(--on-dark);
+    margin-top:clamp(1.6rem, 4.5vh, 3rem);
+    max-width:22ch;
+  }
+  @media (max-width: 640px){
+    .drain-item{ height:auto; }
+    .drain-bar{ position:static; display:block; height:12px; margin-top:5px; }
+    .drain-label{ position:static; translate:none; display:block; white-space:normal; }
+    .needle-item{ height:auto; margin-top:10px; }
+    .needle-bar{ position:static; display:block; height:12px; margin-top:5px; }
+    .needle-label{ position:static; translate:none; display:block; color:var(--on-dark); }
+    .drain-stack{ gap:7px; }
+    .payoff{ margin-top:1.2rem; }
+    .pin-col .marker{ margin-bottom:1.1rem; }
+  }
+  @media (max-width: 640px) and (max-height: 640px){
+    .drain-label, .needle-label{ font-size:.56rem; }
+    .drain-bar, .needle-bar{ height:9px; margin-top:3px; }
+    .drain-stack{ gap:5px; }
+    .payoff{ font-size:1.35rem; }
+    .pin-inner{ padding-block:calc(var(--nav-h) + .5rem) 1rem; }
+  }
+
+  /* ============ Helps ============ */
+  .helps-list{
+    list-style:none;
+    display:grid; grid-template-columns:1fr 1fr;
+    column-gap:clamp(2rem, 6vw, 5rem);
+    margin-top:clamp(2rem, 5vh, 3.2rem);
+  }
+  .helps-list li{
+    border-bottom:1px solid var(--border-subtle);
+    padding:.85rem 0;
+    color:var(--ink-soft);
+  }
+  @media (max-width: 640px){
+    .helps-list{ grid-template-columns:1fr; }
+  }
+  .benefits{ margin-top:clamp(2.5rem, 6vh, 4rem); display:grid; gap:0; }
+  .benefits p{
+    border-top:1px solid var(--border-subtle);
+    padding:1.1rem 0; max-width:62ch; color:var(--ink-soft);
+  }
+  .benefits p strong{ color:var(--ink); font-weight:600; }
+  .helps-close{
+    margin-top:clamp(2.5rem, 6vh, 4rem);
+    font-family:var(--font-serif); font-style:italic;
+    font-size:clamp(1.3rem, 2.4vw, 1.7rem); line-height:1.35;
+    color:var(--ink); max-width:34ch;
+  }
+
+  /* ============ First visit ============ */
+  .steps{
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    gap:clamp(2rem, 5vw, 4rem);
+    margin-top:clamp(2.5rem, 6vh, 4rem);
+  }
+  .step{ border-top:1px solid var(--border-subtle); padding-top:1.4rem; }
+  .step-num{
+    font-family:var(--font-num); font-weight:400;
+    font-size:clamp(3rem, 6vw, 4.8rem); line-height:.9;
+    letter-spacing:-0.02em; color:var(--ink);
+    display:block;
+  }
+  .step h3{
+    font-family:var(--font-serif); font-weight:500;
+    font-size:clamp(1.4rem, 2.6vw, 1.8rem);
+    margin-top:1rem;
+  }
+  .step p{ margin-top:.7rem; color:var(--ink-soft); }
+  .visit-close{ margin-top:clamp(2.5rem, 6vh, 4rem); color:var(--ink-soft); max-width:62ch; }
+  @media (max-width: 820px){
+    .steps{ grid-template-columns:1fr; }
+  }
+
+  /* ============ Herbs note ============ */
+  .herb-note{
+    margin-top:clamp(2rem, 5vh, 3rem);
+    font-size:.85rem; letter-spacing:.02em;
+    color:var(--ink-soft);
+    border-left:1px solid var(--ink-soft);
+    padding-left:1rem;
+  }
+
+  /* ============ Come in (second black act) ============ */
+  .come-in{
+    min-height:92svh;
+    display:flex; align-items:center;
+    text-align:center;
+    padding-block:var(--rhythm);
+  }
+  .come-in .inner{ margin-inline:auto; display:flex; flex-direction:column; align-items:center; }
+  .come-in .marker{ justify-content:center; }
+  .come-in h2{ max-width:14ch; }
+  .come-in .h-rule{ margin-inline:auto; }
+  .come-in .body-copy{ margin-top:clamp(1.5rem, 4vh, 2.2rem); }
+  .come-in .btn{ margin-top:clamp(2rem, 5vh, 3rem); }
+  .come-in .addr{ margin-top:1.6rem; color:var(--on-dark-dim); }
+
+  /* ============ Footer ============ */
+  .footer{
+    padding-block:clamp(4rem, 9vh, 6.5rem) 2.5rem;
+  }
+  .footer-grid{
+    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:2.5rem;
+    padding-top:clamp(2rem, 5vh, 3rem);
+  }
+  .footer .brand-rule{ background:var(--ink-soft); }
+  .footer-col .label{ display:block; margin-bottom:.7rem; }
+  .footer-col p, .footer-col a{ color:var(--ink-soft); font-size:.95rem; text-decoration:none; }
+  .footer-col a{
+    background:linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
+    padding-bottom:1px;
+  }
+  .footer-col a:hover{ color:var(--ink); }
+  .footer-bottom{
+    margin-top:clamp(3rem, 7vh, 4.5rem);
+    border-top:1px solid var(--border-subtle);
+    padding-top:1.4rem;
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem;
+    font-size:.78rem; letter-spacing:.03em; color:var(--ink-soft);
+  }
+  @media (max-width: 820px){
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width: 480px){
+    .footer-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="brand" href="#top">
+      <span class="brand-name">NATURAL MEDICINE</span>
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span class="brand-sub">ACUPUNCTURE CLINIC</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#helps">What it helps</a></li>
+      <li><a href="#visit">First visit</a></li>
+      <li><a href="#herbs">Herbs</a></li>
+      <li><a href="tel:+16264616075">Call</a></li>
+      <li><a class="btn btn--solid nav-cta" href="tel:+16264616075">Call (626) 461-6075</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+  <div class="menu" id="menu">
+    <ul>
+      <li><a href="#helps">What it helps</a></li>
+      <li><a href="#visit">First visit</a></li>
+      <li><a href="#herbs">Herbs</a></li>
+      <li><a href="tel:+16264616075">Call</a></li>
+    </ul>
+    <div class="menu-foot">
+      <a class="btn btn--solid" href="tel:+16264616075">Call (626) 461-6075</a>
+      <p class="label">3007 Huntington Dr #200 · Pasadena, CA 91107</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero" id="top" aria-label="Introduction">
+    <div class="container">
+      <p class="label hero-eyebrow">PASADENA · 3007 HUNTINGTON DR</p>
+      <h1>
+        <span class="line"><span class="li">Nothing to swallow.</span></span>
+        <span class="line"><span class="li">Nothing to wear <em>off</em>.</span></span>
+      </h1>
+      <p class="hero-sub">Acupuncture and Chinese medicine with <em>Dr. Lei Song</em>, on Huntington Drive in Pasadena.</p>
+      <div class="hero-ctas">
+        <a class="btn btn--solid" href="tel:+16264616075">Call (626) 461-6075</a>
+        <a class="btn btn--ghost" href="#helps">What it helps</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Trust strip ============ -->
+  <section class="trust" aria-label="By the numbers">
+    <div class="container">
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-num" data-count="5.0" data-dec="1">5.0</span>
+          <span class="label">Rating</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="16">16</span>
+          <span class="label">Reviews</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">0</span>
+          <span class="label">Pills</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num"><span data-count="20">20</span>&ndash;<span data-count="30">30</span></span>
+          <span class="label">Minutes you rest</span>
+        </div>
+      </div>
+      <div class="stat-rule" aria-hidden="true"></div>
+      <p class="label marquee-label">Used for</p>
+    </div>
+    <div class="marquee" aria-label="What acupuncture is used for">
+      <div class="marquee-track">
+        <div class="mq-group">
+          <span>Back and neck pain</span><span class="mq-dot" aria-hidden="true">·</span>
+          <span>Sciatica</span><span class="mq-dot" aria-hidden="true">·</span>
+          <span>Sports injuries</span><span class="mq-dot" aria-hidden="true">·</span>
+          <span>Headaches and migraines</span><span class="mq-dot" aria-hidden="true">·</span>
+          <span>Trouble sleeping</span><span class="mq-dot" aria-hidden="true">·</span>
+          <span>Stress and worry</span><span class="mq-dot" aria-hidden="true">·</span>
+          <span>Period cramps</span><span class="mq-dot" aria-hidden="true">·</span>
+          <span>Fertility support</span><span class="mq-dot" aria-hidden="true">·</span>
+          <span>Arthritis and joint pain</span><span class="mq-dot" aria-hidden="true">·</span>
+          <span>Allergies and sinus problems</span><span class="mq-dot" aria-hidden="true">·</span>
+          <span>Low energy</span><span class="mq-dot" aria-hidden="true">·</span>
+          <span>Recovery after surgery</span><span class="mq-dot" aria-hidden="true">·</span>
+        </div>
+        <div class="mq-group" aria-hidden="true">
+          <span>Back and neck pain</span><span class="mq-dot">·</span>
+          <span>Sciatica</span><span class="mq-dot">·</span>
+          <span>Sports injuries</span><span class="mq-dot">·</span>
+          <span>Headaches and migraines</span><span class="mq-dot">·</span>
+          <span>Trouble sleeping</span><span class="mq-dot">·</span>
+          <span>Stress and worry</span><span class="mq-dot">·</span>
+          <span>Period cramps</span><span class="mq-dot">·</span>
+          <span>Fertility support</span><span class="mq-dot">·</span>
+          <span>Arthritis and joint pain</span><span class="mq-dot">·</span>
+          <span>Allergies and sinus problems</span><span class="mq-dot">·</span>
+          <span>Low energy</span><span class="mq-dot">·</span>
+          <span>Recovery after surgery</span><span class="mq-dot">·</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ What this is ============ -->
+  <section class="sec" id="what" aria-label="What this is">
+    <div class="container narrow">
+      <p class="marker"><span class="sq" aria-hidden="true"></span>ADDED: NONE ｜ WHAT THIS IS</p>
+      <h2 data-split>It works by taking things <em>away</em>.</h2>
+      <div class="h-rule" aria-hidden="true"></div>
+      <div class="body-copy">
+        <p>Acupuncture is very old. It began in China more than 2,000 years ago.</p>
+        <p>Thin needles go into a few spots on your body. They are much thinner than the needles used for shots. Several fit inside one shot needle.</p>
+        <p>The needle does not put anything into you. It asks your body to start repairing. Your body already knows how. If you cut your finger, it closes on its own without you telling it to.</p>
+        <p><strong>Does it hurt?</strong> Almost never. You may feel a small pinch for a second. Most people feel heavy, warm, or very relaxed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Nothing Added (pinned black act) ============ -->
+  <section class="act--dark" id="nothing-added" aria-label="Nothing added">
+    <div class="pin-inner">
+      <div class="container" style="width:100%">
+        <div class="pin-col">
+          <p class="marker marker--dark"><span class="sq" aria-hidden="true"></span>ADDED: NONE ｜ NOTHING ADDED</p>
+          <div class="drain-stack">
+            <div class="drain-item"><span class="drain-bar" aria-hidden="true"></span><span class="drain-label">A pill, twice a day</span></div>
+            <div class="drain-item"><span class="drain-bar" aria-hidden="true"></span><span class="drain-label">A refill every 30 days</span></div>
+            <div class="drain-item"><span class="drain-bar" aria-hidden="true"></span><span class="drain-label">A dose to remember</span></div>
+            <div class="drain-item"><span class="drain-bar" aria-hidden="true"></span><span class="drain-label">A side effect list</span></div>
+            <div class="drain-item"><span class="drain-bar" aria-hidden="true"></span><span class="drain-label">Something that wears off</span></div>
+            <div class="drain-item"><span class="drain-bar" aria-hidden="true"></span><span class="drain-label">A drug interaction</span></div>
+            <div class="drain-item"><span class="drain-bar" aria-hidden="true"></span><span class="drain-label">A pharmacy line</span></div>
+            <div class="drain-item"><span class="drain-bar" aria-hidden="true"></span><span class="drain-label">A prescription to renew</span></div>
+            <div class="needle-item"><span class="needle-bar" aria-hidden="true"></span><span class="needle-label">One thin needle</span></div>
+          </div>
+          <p class="payoff">One thin needle. And then we take it back <em>out</em>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ What it helps ============ -->
+  <section class="sec sec--alt" id="helps" aria-label="What it helps">
+    <div class="container">
+      <p class="marker"><span class="sq" aria-hidden="true"></span>ADDED: NONE ｜ WHAT IT HELPS</p>
+      <h2 data-split>What it helps.</h2>
+      <div class="h-rule" aria-hidden="true"></div>
+      <ul class="helps-list">
+        <li>Back and neck pain</li>
+        <li>Sciatica</li>
+        <li>Knee and shoulder pain</li>
+        <li>Sports injuries</li>
+        <li>Headaches and migraines</li>
+        <li>Trouble sleeping</li>
+        <li>Stress and worry</li>
+        <li>Stomach trouble and bloating</li>
+        <li>Period cramps and PMS</li>
+        <li>Menopause and hot flashes</li>
+        <li>Fertility, including IVF and IUI support</li>
+        <li>Arthritis and joint pain</li>
+        <li>Allergies and sinus problems</li>
+        <li>Low energy</li>
+        <li>Recovery after surgery</li>
+        <li>Nerve pain</li>
+      </ul>
+      <div class="benefits">
+        <p><strong>No drugs.</strong> There is nothing to swallow and nothing to wear off.</p>
+        <p><strong>Few side effects.</strong> Most people have none.</p>
+        <p><strong>It looks for the cause.</strong> Not just the place that hurts.</p>
+        <p><strong>It fits with your other care.</strong> Keep seeing your doctor. This goes alongside physical therapy, medicine, and surgery.</p>
+      </div>
+      <p class="helps-close">If what hurts is not here, call and ask. We will tell you honestly if we can help.</p>
+    </div>
+  </section>
+
+  <!-- ============ Your first visit ============ -->
+  <section class="sec" id="visit" aria-label="Your first visit">
+    <div class="container">
+      <p class="marker"><span class="sq" aria-hidden="true"></span>ADDED: NONE ｜ YOUR FIRST VISIT</p>
+      <h2 data-split>Your first visit.</h2>
+      <div class="h-rule" aria-hidden="true"></div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <h3>We talk.</h3>
+          <p>You say what hurts. We ask about your sleep, your stomach, and your stress. Small details help.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <h3>We look.</h3>
+          <p>We check your tongue and feel your pulse. It shows how your body is doing inside.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <h3>You rest.</h3>
+          <p>The needles go in and you lie still for 20 to 30 minutes. Many people fall asleep.</p>
+        </div>
+      </div>
+      <p class="visit-close">You can go back to your day right after. There is no downtime.</p>
+    </div>
+  </section>
+
+  <!-- ============ The one exception ============ -->
+  <section class="sec sec--alt" id="herbs" aria-label="The one exception">
+    <div class="container narrow">
+      <p class="marker"><span class="sq sq--fill" aria-hidden="true"></span>ADDED: HERBS ｜ THE ONE EXCEPTION</p>
+      <h2 data-split>There is one thing we do <em>add</em>.</h2>
+      <div class="h-rule" aria-hidden="true"></div>
+      <div class="body-copy">
+        <p>Chinese herbs are the other half of this medicine, and they are the one thing here that is a substance. So we will be straight about it.</p>
+        <p>People have used these herbs for more than 3,000 years. A formula is made for you. Two people with the same pain can get two different formulas, because they have different bodies. There is no one size that fits all.</p>
+        <p>Most people take them as granules in warm water. They keep working between visits.</p>
+        <p>Because the formula is made for you, side effects are rare. Tell us everything else you take.</p>
+      </div>
+      <p class="herb-note">Ask whether herbs are right for you at your visit.</p>
+    </div>
+  </section>
+
+  <!-- ============ Come in (second black act) ============ -->
+  <section class="act--dark come-in" id="call" aria-label="Come in">
+    <div class="container inner">
+      <p class="marker marker--dark"><span class="sq" aria-hidden="true"></span>ADDED: NONE ｜ COME IN</p>
+      <h2 data-split>Call and tell us what <em>hurts</em>.</h2>
+      <div class="h-rule" aria-hidden="true"></div>
+      <div class="body-copy">
+        <p>Call the clinic and we will find you a time.</p>
+      </div>
+      <a class="btn btn--steel" href="tel:+16264616075">Call (626) 461-6075</a>
+      <p class="label addr" style="color:var(--on-dark-dim)">3007 Huntington Dr #200 · Pasadena</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="footer" id="where" aria-label="Where we are">
+  <div class="container">
+    <p class="marker">3007 ｜ HUNTINGTON DR · WHERE WE ARE</p>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <span class="brand-name" style="color:var(--ink)">NATURAL MEDICINE</span>
+        <span class="brand-rule" aria-hidden="true"></span>
+        <span class="brand-sub">ACUPUNCTURE CLINIC</span>
+      </div>
+      <div class="footer-col">
+        <span class="label">Call</span>
+        <p><a href="tel:+16264616075">(626) 461-6075</a></p>
+      </div>
+      <div class="footer-col">
+        <span class="label">Visit</span>
+        <p>3007 Huntington Dr #200<br>Pasadena, CA 91107</p>
+        <p style="margin-top:.6rem"><a href="https://maps.google.com/?q=3007+Huntington+Dr+%23200+Pasadena+CA+91107" target="_blank" rel="noopener">Open in Maps</a></p>
+      </div>
+      <div class="footer-col">
+        <span class="label">Rated</span>
+        <p>5.0 from 16 reviews</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Natural Medicine - Acupuncture Clinic · Pasadena, CA</span>
+      <span>Acupuncture and Chinese medicine</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var hasGsap = !!(window.gsap && window.ScrollTrigger);
+  var lenis = null;
+
+  /* ---------- Baseline interactions (work without CDNs) ---------- */
+
+  var nav = document.getElementById('nav');
+  var toggle = document.getElementById('navToggle');
+  var body = document.body;
+  var darkSections = [document.getElementById('nothing-added'), document.getElementById('call')];
+
+  function navState(){
+    if (window.scrollY > 32) nav.classList.add('nav--condensed');
+    else nav.classList.remove('nav--condensed');
+    var mid = 36;
+    var dark = false;
+    for (var i = 0; i < darkSections.length; i++){
+      var r = darkSections[i].getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid){ dark = true; break; }
+    }
+    if (dark && !body.classList.contains('menu-open')) nav.classList.add('nav--dark');
+    else nav.classList.remove('nav--dark');
+  }
+  window.addEventListener('scroll', navState, { passive: true });
+  window.addEventListener('resize', navState);
+  navState();
+
+  function closeMenu(){
+    body.classList.remove('menu-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+    if (lenis) lenis.start();
+    navState();
+  }
+  toggle.addEventListener('click', function(){
+    var open = body.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open){
+      if (lenis) lenis.stop();
+      if (hasGsap && !reduceMQ.matches){
+        gsap.fromTo('#menu ul a', { y: 26, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: .6, ease: 'expo.out', stagger: .06, delay: .05, clearProps: 'all' });
+      }
+    } else {
+      closeMenu();
+    }
+    navState();
+  });
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    if (body.classList.contains('menu-open')) closeMenu();
+    if (lenis){
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -64 });
+    }
+  });
+
+  /* ---------- Motion (GSAP + Lenis, CDN-dependent) ---------- */
+
+  if (!hasGsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (!reduceMQ.matches && window.Lenis){
+    lenis = new Lenis();
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  function splitWords(el){
+    var nodes = Array.prototype.slice.call(el.childNodes);
+    el.textContent = '';
+    nodes.forEach(function(node){
+      if (node.nodeType === 3){
+        node.textContent.split(/(\s+)/).forEach(function(part){
+          if (!part) return;
+          if (/^\s+$/.test(part)){ el.appendChild(document.createTextNode(' ')); return; }
+          var w = document.createElement('span'); w.className = 'w';
+          var wi = document.createElement('span'); wi.className = 'wi';
+          wi.textContent = part;
+          w.appendChild(wi); el.appendChild(w);
+        });
+      } else if (node.nodeType === 1){
+        var w2 = document.createElement('span'); w2.className = 'w';
+        var wi2 = document.createElement('span'); wi2.className = 'wi';
+        wi2.appendChild(node);
+        w2.appendChild(wi2); el.appendChild(w2);
+      }
+    });
+  }
+
+  var mm = gsap.matchMedia();
+
+  mm.add({
+    reduce:  '(prefers-reduced-motion: reduce)',
+    mobile:  '(max-width: 640px)',
+    desktop: '(min-width: 641px)',
+    fine:    '(pointer: fine)'
+  }, function(ctx){
+    var c = ctx.conditions;
+
+    /* Reduced motion: the page's static CSS is already the final state.
+       All eight blocks drained, ninth solid, payoff visible. Do nothing. */
+    if (c.reduce) return;
+
+    /* Hero load timeline */
+    var heroTl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    heroTl
+      .from('.hero-eyebrow', { autoAlpha: 0, y: 20, duration: .8 }, .1)
+      .from('.hero .li', { yPercent: 112, duration: 1.1, stagger: .12 }, .18)
+      .from('.hero-sub', { autoAlpha: 0, y: 22, duration: .9 }, .55)
+      .from('.hero-ctas .btn', { autoAlpha: 0, y: 18, duration: .8, stagger: .09 }, .7);
+
+    /* Section h2 word reveals */
+    document.querySelectorAll('[data-split]').forEach(function(h){
+      if (!h.dataset.splitDone){ splitWords(h); h.dataset.splitDone = '1'; }
+      var wis = h.querySelectorAll('.wi');
+      gsap.set(wis, { yPercent: 112 });
+      gsap.to(wis, {
+        yPercent: 0, duration: .95, ease: 'expo.out', stagger: .05,
+        scrollTrigger: { trigger: h, start: 'top 82%', once: true }
+      });
+    });
+
+    /* Heading rules drain from filled to hairline */
+    document.querySelectorAll('.h-rule').forEach(function(r){
+      gsap.set(r, { height: 10 });
+      gsap.to(r, {
+        height: 1, duration: 1.2, ease: 'expo.out',
+        scrollTrigger: { trigger: r, start: 'top 86%', once: true }
+      });
+    });
+
+    /* Count-ups */
+    document.querySelectorAll('.stat-num [data-count], .stat-num[data-count]').forEach(function(el){
+      var target = parseFloat(el.dataset.count);
+      var dec = el.dataset.dec ? 1 : 0;
+      var obj = { v: 0 };
+      el.textContent = dec ? '0.0' : '0';
+      gsap.to(obj, {
+        v: target, duration: 1.5, ease: 'power2.out',
+        onUpdate: function(){ el.textContent = dec ? obj.v.toFixed(1) : Math.round(obj.v); },
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+      });
+    });
+
+    /* Generic enter reveals */
+    [
+      '.helps-list li', '.benefits p', '.step', '.visit-close',
+      '.helps-close', '.herb-note', '.body-copy p'
+    ].forEach(function(sel){
+      gsap.utils.toArray(sel).forEach(function(el, i){
+        gsap.set(el, { autoAlpha: 0, y: 22 });
+        gsap.to(el, {
+          autoAlpha: 1, y: 0, duration: .8, ease: 'expo.out',
+          delay: (i % 8) * .04,
+          scrollTrigger: { trigger: el, start: 'top 92%', once: true }
+        });
+      });
+    });
+
+    /* ---------- The pinned black act: the drain ---------- */
+    var act = document.getElementById('nothing-added');
+    var bars = gsap.utils.toArray('#nothing-added .drain-bar');
+    var labels = gsap.utils.toArray('#nothing-added .drain-label');
+    var needle = document.querySelector('#nothing-added .needle-item');
+    var payoff = document.querySelector('#nothing-added .payoff');
+
+    /* Initial FILLED state (CSS default is the drained final state) */
+    gsap.set(bars, { backgroundColor: '#e9e8e4', borderColor: '#e9e8e4' });
+    gsap.set(labels, { color: c.mobile ? '#e9e8e4' : '#0b0c0d' });
+    gsap.set([needle, payoff], { opacity: 0 });
+
+    var positions = [0.06, 0.16, 0.26, 0.36, 0.46, 0.56, 0.66, 0.76];
+    var tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: act,
+        start: 'top top',
+        end: '+=' + (c.mobile ? '160%' : '230%'),
+        pin: true,
+        scrub: true,
+        anticipatePin: 1
+      }
+    });
+    positions.forEach(function(pos, i){
+      tl.to(bars[i], {
+        backgroundColor: '#15171a',
+        borderColor: 'rgba(233,232,228,0.15)',
+        duration: .07, ease: 'power2.inOut'
+      }, pos);
+      tl.to(labels[i], {
+        color: '#7f8489', duration: .07, ease: 'power2.inOut'
+      }, pos);
+    });
+    tl.to(needle, { opacity: 1, duration: .06, ease: 'none' }, 0.86);
+    tl.to(payoff, { opacity: 1, duration: .04, ease: 'none' }, 0.96);
+
+    /* Magnetic CTAs, fine pointers only */
+    if (c.fine){
+      document.querySelectorAll('.btn').forEach(function(btn){
+        var qx = gsap.quickTo(btn, 'x', { duration: .4, ease: 'power3.out' });
+        var qy = gsap.quickTo(btn, 'y', { duration: .4, ease: 'power3.out' });
+        btn.addEventListener('mousemove', function(e){
+          var r = btn.getBoundingClientRect();
+          qx((e.clientX - (r.left + r.width / 2)) * .16);
+          qy((e.clientY - (r.top + r.height / 2)) * .16);
+        });
+        btn.addEventListener('mouseleave', function(){ qx(0); qy(0); });
+      });
+    }
+
+    return function(){};
+  });
+
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+  }
+})();
+</script>
+<script src="pf-demo-watermark.js"
+        data-company="The Practice Factor"
+        data-tag="DEMO / CONCEPT"
+        data-phone="+16263863157"
+        data-phone-display="(626) 386-3157"></script>
+</body>
+</html>
